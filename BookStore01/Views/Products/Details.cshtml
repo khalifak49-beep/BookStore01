@@ -1,0 +1,22 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+
+<p>Price: @Model.Price</p>
+
+<p>Category: @Model.Category?.Name</p>
+
+<p>Description: @Model.Detail?.Description</p>
+
+<h5>Tags</h5>
+<ul>
+    @foreach (Tag tag in Model.Tags)
+    {
+        <li>@tag.Name</li>
+    }
+</ul>
+
+<a asp-action="Index" class="btn btn-link">Back</a>
